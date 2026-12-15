@@ -384,6 +384,7 @@
         <div>
           <div class="resale-panel-title" id="indexPanelTitle">Resale Value Retention Index — By Region</div>
           <div class="resale-source-tag" id="indexPanelSubtitle">Average VR — Hermès (Birkin 25/30, Kelly 25/28)</div>
+          <div id="indexDataNote" style="display:none;margin-top:6px;max-width:440px;font-size:10px;line-height:1.45;color:#8a5a00;background:rgba(232,160,32,.08);border-left:3px solid #e8a020;border-radius:4px;padding:5px 8px;"></div>
           <div id="indexStalenessBadge"></div>
         </div>
         <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
@@ -1398,7 +1399,12 @@ const ctx=document.getElementById('resaleIndexChart');if(indexChartInstance)inde
 
 function buildIndexTable(brandGroup){const models=BRAND_GROUPS[brandGroup];const nTotal=models.length;const regions=[{key:'US',name:'USA',source:'Rebag'},{key:'EU',name:'Europe',source:'Vestiaire Collective'},{key:'CN',name:'China · Xianyu ⚠',source:'Xianyu / Goofish'},{key:'ZZ',name:'China · ZZER',source:'ZZER 只二 (authenticated)'}];let rows='';let latestDateOverall='';regions.forEach(r=>{const idx=computeRegionIndex(RESALE_V2_DATA[r.key],models);const latest=idx[idx.length-1];const dotStyle=`display:inline-block;width:8px;height:8px;border-radius:50%;background:${REGION_COLORS_V2[r.key]};margin-right:5px;flex-shrink:0;`;if(!latest){rows+=`<tr><td><span style="${dotStyle}"></span>${r.name}</td><td colspan="2" style="color:var(--text-muted)">No data</td><td style="color:var(--text-muted)">${r.source}</td></tr>`;}else{rows+=`<tr><td><span style="${dotStyle}"></span>${r.name}</td><td class="vr-val">${(latest.avg).toFixed(2)}x</td><td style="color:var(--text-muted)">${latest.nModels} / ${nTotal}</td><td style="color:var(--text-muted)">${r.source}</td></tr>`;if(latest.date>latestDateOverall)latestDateOverall=latest.date;}});document.getElementById('resaleIndexTableBody').innerHTML=rows;const title=document.getElementById('indexSnapshotTitle');if(title)title.textContent=`Latest Snapshot · ${latestDateOverall?new Date(latestDateOverall+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'—'}`;}
 
-function renderIndexPanel(brandGroup){document.getElementById('indexPanelTitle').textContent=brandGroup==='hermes'?'Resale Value Retention Index — Hermès — By Region':'Resale Value Retention Index — Louis Vuitton — By Region';document.getElementById('indexPanelSubtitle').textContent=`Average VR — ${BRAND_GROUP_LABELS[brandGroup]}`;buildIndexChart(brandGroup);buildIndexTable(brandGroup);}
+// Data-quality notes shown under the index subtitle (per brand view). Edit or blank out once resolved.
+const INDEX_DATA_NOTES={
+  hermes:'⚠ <strong>USA (Rebag), Nov 23 – Dec 7: source glitch.</strong> Kelly 25/28 missing and Birkins thinly sampled (2–7 listings), so the USA average covers only 2 of 4 models those weeks. The Dec 14 jump to ~1.8x is the return to full coverage — not a market move.',
+  lvdior:'⚠ <strong>USA (Rebag), Nov 23 – Dec 7: source glitch.</strong> Rebag returned an atypical listing set (e.g. Neverfull ~1.1x vs ~0.77x before). The Dec 14 drop to ~0.8x is the return to normal data — not a market move. Alma BB still under review.'
+};
+function renderIndexPanel(brandGroup){const _n=document.getElementById('indexDataNote');if(_n){const t=INDEX_DATA_NOTES[brandGroup]||'';_n.innerHTML=t;_n.style.display=t?'block':'none';}document.getElementById('indexPanelTitle').textContent=brandGroup==='hermes'?'Resale Value Retention Index — Hermès — By Region':'Resale Value Retention Index — Louis Vuitton — By Region';document.getElementById('indexPanelSubtitle').textContent=`Average VR — ${BRAND_GROUP_LABELS[brandGroup]}`;buildIndexChart(brandGroup);buildIndexTable(brandGroup);}
 
 let modelChartInstance=null;
 const MSRP_REF={'Hermès Birkin 25':{US:13500,EU:9600,CN:115000},'Hermès Birkin 30':{US:14900,EU:10600,CN:125000},'Hermès Kelly 25':{US:13700,EU:9600,CN:115000},'Hermès Kelly 28':{US:14400,EU:10100,CN:108000},'LV Neverfull MM':{US:2240,EU:1550,CN:15100},'LV Speedy 25':{US:1980,EU:1650,CN:15100},'LV Pochette Métis':{US:2840,EU:2300,CN:20700},'LV Alma BB':{US:2000,EU:1650,CN:15100}};
