@@ -144,7 +144,7 @@
     <p>Organic Performance of LoBs · Asia Performance · Brand Durability · Macro Indicators · Resale Value Retention</p>
   </div>
   <div class="header-right">
-    <div class="date-badge" id="headerDateBadge">WeChat: Dec 20, 2026 · NBS: 3Q26 GDP · Sep 2026 retail · Resale: auto-weekly</div>
+    <div class="date-badge" id="headerDateBadge">WeChat: Dec 20, 2026 · NBS: 3Q26 GDP · Nov 2026 retail · Resale: auto-weekly</div>
     <div class="source-tag">Sources: LVMH/Hermès/Kering filings · Tencent WeChat Index · Douyin/抖音 · NBS/Eurostat/BEA · Vestiaire Collective · Xianyu/Goofish · ZZER · Rebag</div>
   </div>
 </div>
@@ -213,26 +213,26 @@
   <div class="section-header">
     <div class="section-label">② Macro Indicators — USA · Europe · China</div>
     <div class="section-line"></div>
-    <div class="section-sub">National Bureau of Statistics China · Eurostat · BEA/Census · Latest available: 3Q26 GDP (China · Euro · USA) · Sep 2026 (China & USA Retail; Euro Ago 2026) · Sep 2026 (China, Euro & USA Confidence)</div>
+    <div class="section-sub">National Bureau of Statistics China · Eurostat · BEA/Census · Latest available: 3Q26 GDP (China · Euro · USA) + FY26E/FY27E forecasts · Nov 2026 (China & USA Retail; Euro Oct 2026) · Nov 2026 (Euro & USA Confidence; China Sep 2026)</div>
   </div>
 
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;">
     <div class="panel">
       <div class="panel-title">Consumer Confidence — China · Euro Zone · USA</div>
-      <div class="signal-badge yellow" style="margin-bottom:8px;">⚠ Different bases, own axis each — China ticks up to 89.5 in Ago, then slips to 89.0 in Sep — matching Abr's low for the year; Europe's weakest print was Abr (-20.6), recovered to Jul (-14.9) then eased to -16.4 in Sep; USA slips to 48.1 in Sep (from 51.7) — lowest since the Abr–May trough (44.8)</div>
-      <div class="panel-subtitle">NBS/OECD · EA.CONS (Eurostat) · UMCSENT (Michigan) · Jan–Sep 2026</div>
+      <div class="signal-badge yellow" style="margin-bottom:8px;">⚠ Different bases, own axis each — China last print 89.0 in Sep (Oct–Nov pending), matching Abr's low for the year; Europe slid from -14.9 (Jul) to -19.0 in Oct, its weakest since Abr (-20.6), then -18.0 in Nov; USA held near 48 in Sep–Oct, then rebounded to 51.5 in Nov</div>
+      <div class="panel-subtitle">NBS/OECD · EA.CONS (Eurostat) · UMCSENT (Michigan) · Jan–Nov 2026 · China Oct–Nov pending</div>
       <div class="chart-wrap"><canvas id="confChart"></canvas></div>
     </div>
     <div class="panel">
       <div class="panel-title">Retail Sales Growth (YoY %) — China · Euro Zone · USA</div>
-      <div class="signal-badge yellow" style="margin-bottom:8px;">⚠ China dips negative in May (-0.6%), recovers to +1.0% (Jun), eases to +0.4% (Ago), then rebounds to +1.1% in Sep — the highest since Mar (+1.7%) but still well below Q1 levels; Euro +0.8% in Ago, Sep pending; USA +6.3% in Sep</div>
-      <div class="panel-subtitle">NBS · Eurostat · US Census · Jan–Sep 2026 · *China Feb interpolated — NBS reports Jan-Feb combined (Lunar New Year) · Euro Sep pending</div>
+      <div class="signal-badge yellow" style="margin-bottom:8px;">⚠ China's Sep rebound (+1.1%) faded — +0.4% in Oct and +0.5% in Nov, stuck well below Q1 levels (+2.8% Jan); Euro (revised series) slows to +0.2% in Sep and +0.1% in Oct, Nov pending; USA stays strong at +6.9% (Oct) and +6.2% (Nov)</div>
+      <div class="panel-subtitle">NBS · Eurostat · US Census · Jan–Nov 2026 · *China Feb interpolated — NBS reports Jan-Feb combined (Lunar New Year) · Euro Nov pending</div>
       <div class="chart-wrap"><canvas id="retailChart"></canvas></div>
     </div>
     <div class="panel">
       <div class="panel-title">GDP Growth (YoY %) — China · Euro Zone · USA</div>
-      <div class="signal-badge yellow" style="margin-bottom:8px;">⚠ Q3 2026: all three regions improve vs Q2 — China 4.5% (from 4.3%, still below Q1's 5.0%), Euro Zone 1.3% (from 1.0%, its best print of the year), USA 2.1% (from 1.5%) — FY26E: 4.6% / 0.9% / 2.1%</div>
-      <div class="panel-subtitle">Quarterly (Q1–Q3 2026) + FY2026E forecast · Source: NBS · Eurostat · BEA</div>
+      <div class="signal-badge yellow" style="margin-bottom:8px;">⚠ Q3 2026: all three regions improve vs Q2 — China 4.5%, Euro Zone 1.3%, USA 2.1%. FY26E: China 4.6% / Euro 1.1% / USA 2.4%. FY27E: China eases to 4.4%, Euro edges up to 1.2%, USA 2.3%</div>
+      <div class="panel-subtitle">Quarterly (Q1–Q3 2026) + FY2026E & FY2027E forecasts (dashed) · Source: NBS · Eurostat · BEA</div>
       <div class="chart-wrap"><canvas id="gdpChart"></canvas></div>
     </div>
     <div class="panel" style="grid-column: 1 / -1;">
@@ -551,7 +551,7 @@
 const C={luxury:'#2e9e6b',hermes:'#e8a020',lv:'#5b9bd5',cartier:'#c0392b',gucci:'#6dba6d',dior:'#7b68ae'};
 
 // ── HEADER DATE BADGE ─────────────────────────────────────────────────────────
-const HEADER_DATES = { wechat:'Dec 20, 2026', nbs:'3Q26 GDP · Sep 2026 retail', resale:null };
+const HEADER_DATES = { wechat:'Dec 20, 2026', nbs:'3Q26 GDP · Nov 2026 retail', resale:null };
 function updateHeaderBadge(){
   const badge=document.getElementById('headerDateBadge');
   if(!badge)return;
@@ -560,21 +560,21 @@ function updateHeaderBadge(){
 }
 
 // ── MACRO DATA ────────────────────────────────────────────────────────────────
-const gdpLabels=['Q1 2026','Q2 2026','Q3 2026','2026E'];
-const gdpChina=[5.0,4.3,4.5,4.6];const gdpEuro=[0.5,1.0,1.3,0.9];const gdpUSA=[2.1,1.5,2.1,2.1]; // Q3 2026 now published for all three regions (China 4.5% · Euro 1.3% · USA 2.1%)
-const retailLabels=['Ene-26','Feb-26*','Mar-26','Abr-26','May-26','Jun-26','Jul-26','Ago-26','Sep-26'];
-const retailChina=[2.8,2.25,1.7,0.2,-0.6,1.0,0.6,0.40,1.1];const retailChinaInterpIdx=1;
-const retailEuro=[2.0,1.7,1.2,1.0,1.6,0.7,0.6,0.8,null];const retailUSA=[3.2,3.7,4.0,4.9,6.5,6.7,5.0,6.0,6.3];
-const confLabels=['Ene-26','Feb-26','Mar-26','Abr-26','May-26','Jun-26','Jul-26','Ago-26','Sep-26'];
-const confChina=[90.6,91.6,90.0,89.0,89.9,89.4,89.2,89.5,89.0];
-const confEuro=[-12.5,-12.4,-16.5,-20.6,-18.2,-16.4,-14.9,-15.1,-16.4];
-const confUSA=[56.4,56.6,53.3,44.8,44.8,49.5,55.2,51.7,48.1];
+const gdpLabels=['Q1 2026','Q2 2026','Q3 2026','2026E','2027E'];const gdpEstIdx=[3,4];
+const gdpChina=[5.0,4.3,4.5,4.6,4.4];const gdpEuro=[0.5,1.0,1.3,1.1,1.2];const gdpUSA=[2.1,1.5,2.1,2.4,2.3]; // FY2026E / FY2027E forecasts (updated Dec 2026)
+const retailLabels=['Ene-26','Feb-26*','Mar-26','Abr-26','May-26','Jun-26','Jul-26','Ago-26','Sep-26','Oct-26','Nov-26'];
+const retailChina=[2.8,2.25,1.7,0.2,-0.6,1.0,0.6,0.40,1.1,0.4,0.5];const retailChinaInterpIdx=1;
+const retailEuro=[2.2,1.3,2.4,1.2,2.0,1.4,0.4,1.4,0.2,0.1,null];const retailUSA=[3.2,3.7,4.0,4.9,6.5,6.7,5.0,6.0,6.3,6.9,6.2];
+const confLabels=['Ene-26','Feb-26','Mar-26','Abr-26','May-26','Jun-26','Jul-26','Ago-26','Sep-26','Oct-26','Nov-26'];
+const confChina=[90.6,91.6,90.0,89.0,89.9,89.4,89.2,89.5,89.0,null,null];
+const confEuro=[-12.5,-12.4,-16.5,-20.6,-18.2,-16.4,-14.9,-15.0,-16.7,-19.0,-18.0];
+const confUSA=[56.4,56.6,53.3,44.8,44.8,49.5,55.2,51.7,48.1,48.0,51.5];
 const tooltipNBS={backgroundColor:'#0d1b2e',borderColor:'#d0d5dd',borderWidth:1,titleColor:'#a8cceb',bodyColor:'#c9e0f4'};
 const scalesNBS={x:{grid:{color:'rgba(46,109,164,0.1)'},ticks:{color:'#667085',font:{size:9}}},y:{grid:{color:'rgba(46,109,164,0.18)'},ticks:{color:'#667085',font:{size:10}}}};
 const REG={china:'#4a90c4',euro:'#2ecc71',usa:'#d4a84b'};
 const legendNBS={display:true,position:'bottom',labels:{color:'#667085',font:{size:9},boxWidth:10,padding:8}};
-function makeForecastDs(label,data,color,estimateIdx){return{label,data,borderColor:color,backgroundColor:color+'22',borderWidth:2,tension:0.25,fill:false,pointRadius:data.map((_,i)=>i===estimateIdx?6:3),pointHoverRadius:6,pointBackgroundColor:data.map((_,i)=>i===estimateIdx?'transparent':color),pointBorderColor:color,pointBorderWidth:data.map((_,i)=>i===estimateIdx?2:0),spanGaps:true,segment:{borderDash:ctx=>ctx.p1DataIndex===estimateIdx?[6,4]:undefined}};}
-new Chart(document.getElementById('gdpChart'),{type:'line',data:{labels:gdpLabels,datasets:[makeForecastDs('China',gdpChina,REG.china,3),makeForecastDs('Euro Zone',gdpEuro,REG.euro,3),makeForecastDs('USA',gdpUSA,REG.usa,3)]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:legendNBS,tooltip:{...tooltipNBS,callbacks:{label:ctx=>` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}%${ctx.dataIndex===3?' (2026E forecast)':''}`}}},scales:{...scalesNBS,y:{...scalesNBS.y,ticks:{...scalesNBS.y.ticks,callback:v=>+(v).toFixed(2)+'%'}}}}});
+function makeForecastDs(label,data,color,estIdx){const isE=i=>estIdx.includes(i);return{label,data,borderColor:color,backgroundColor:color+'22',borderWidth:2,tension:0.25,fill:false,pointRadius:data.map((_,i)=>isE(i)?6:3),pointHoverRadius:6,pointBackgroundColor:data.map((_,i)=>isE(i)?'transparent':color),pointBorderColor:color,pointBorderWidth:data.map((_,i)=>isE(i)?2:0),spanGaps:true,segment:{borderDash:ctx=>isE(ctx.p1DataIndex)?[6,4]:undefined}};}
+new Chart(document.getElementById('gdpChart'),{type:'line',data:{labels:gdpLabels,datasets:[makeForecastDs('China',gdpChina,REG.china,gdpEstIdx),makeForecastDs('Euro Zone',gdpEuro,REG.euro,gdpEstIdx),makeForecastDs('USA',gdpUSA,REG.usa,gdpEstIdx)]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:legendNBS,tooltip:{...tooltipNBS,callbacks:{label:ctx=>` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}%${gdpEstIdx.includes(ctx.dataIndex)?' ('+gdpLabels[ctx.dataIndex]+' forecast)':''}`}}},scales:{...scalesNBS,y:{...scalesNBS.y,ticks:{...scalesNBS.y.ticks,callback:v=>+(v).toFixed(2)+'%'}}}}});
 new Chart(document.getElementById('retailChart'),{type:'line',data:{labels:retailLabels,datasets:[{label:'China',data:retailChina,borderColor:REG.china,backgroundColor:REG.china+'22',borderWidth:2,tension:0.3,fill:false,pointRadius:retailChina.map((_,i)=>i===retailChinaInterpIdx?6:3),pointHoverRadius:6,pointBackgroundColor:retailChina.map((_,i)=>i===retailChinaInterpIdx?'transparent':REG.china),pointBorderColor:REG.china,pointBorderWidth:retailChina.map((_,i)=>i===retailChinaInterpIdx?2:0),segment:{borderDash:ctx=>[ctx.p0DataIndex,ctx.p1DataIndex].includes(retailChinaInterpIdx)?[6,4]:undefined}},{label:'Euro Zone',data:retailEuro,borderColor:REG.euro,backgroundColor:REG.euro+'22',borderWidth:2,pointRadius:3,pointHoverRadius:5,tension:0.3,fill:false},{label:'USA',data:retailUSA,borderColor:REG.usa,backgroundColor:REG.usa+'22',borderWidth:2,pointRadius:3,pointHoverRadius:5,tension:0.3,fill:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:legendNBS,tooltip:{...tooltipNBS,callbacks:{label:ctx=>` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}% YoY${ctx.datasetIndex===0&&ctx.dataIndex===retailChinaInterpIdx?' (interpolated)':''}`}}},scales:{...scalesNBS,y:{...scalesNBS.y,ticks:{...scalesNBS.y.ticks,callback:v=>+(v).toFixed(2)+'%'}}}}});
 // ── HOUSING DATA ─────────────────────────────────────────────────────────────
 const HOUSING_DATES = ["2019-01", "2019-02", "2019-03", "2019-04", "2019-05", "2019-06", "2019-07", "2019-08", "2019-09", "2019-10", "2019-11", "2019-12", "2020-01", "2020-02", "2020-03", "2020-04", "2020-05", "2020-06", "2020-07", "2020-08", "2020-09", "2020-10", "2020-11", "2020-12", "2021-01", "2021-02", "2021-03", "2021-04", "2021-05", "2021-06", "2021-07", "2021-08", "2021-09", "2021-10", "2021-11", "2021-12", "2022-01", "2022-02", "2022-03", "2022-04", "2022-05", "2022-06", "2022-07", "2022-08", "2022-09", "2022-10", "2022-11", "2022-12", "2023-01", "2023-02", "2023-03", "2023-04", "2023-05", "2023-06", "2023-07", "2023-08", "2023-09", "2023-10", "2023-11", "2023-12", "2024-01", "2024-02", "2024-03", "2024-04", "2024-05", "2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10"];
