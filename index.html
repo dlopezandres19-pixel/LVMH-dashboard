@@ -256,6 +256,7 @@
               <option value="Guangzhou">Guangzhou</option>
             </select>
           </div>
+          <label class="price-toggle" style="margin-bottom:0;"><input type="checkbox" id="housePriceToggle"><span class="pt-swatch"></span>Show LVMH (EPA: MC) share price · € month-end (right axis)<span class="pt-note" id="housePriceToggleNote"></span></label>
         </div>
       </div>
       <div class="legend" style="margin-bottom:10px;">
@@ -800,6 +801,17 @@ function renderHousingChart() {
   });
 
   const datasets = [lvmhDataset, ...housingDatasets];
+  // Optional LVMH share-price overlay (month-end close, EUR) on its own right axis.
+  const housePriceOn = (typeof lvmhPriceOn === 'function') && lvmhPriceOn('housePriceToggle');
+  let housePriceDs = null;
+  if (housePriceOn) {
+    const pts = dates.map(d => lvmhMonthEnd(d));
+    housePriceDs = lvmhPriceDataset([]);
+    housePriceDs.data = pts.map(p => p ? p.close : null);
+    housePriceDs._priceDates = pts.map(p => p ? p.date : null);
+    housePriceDs.label = 'LVMH share price (€, month-end)';
+    datasets.push(housePriceDs);
+  }
 
   // Zero-aligned dual axis: compute each axis's own data-driven range (padded, incl. zero),
   // then expand whichever side needs it so both axes share one zero line — never independently
@@ -841,6 +853,7 @@ function renderHousingChart() {
           callbacks: {
             title: items => formatHousingDate(HOUSING_DATES[startIdx + items[0].dataIndex]),
             label: ctx => {
+              if (ctx.dataset._noLabel) return ctx.parsed.y == null ? null : lvmhPriceTip(ctx);
               const isLVMH = ctx.dataset.yAxisID === 'yLVMH';
               const v = isLVMH ? lvmhBarRaw[ctx.dataIndex] : ctx.parsed.y;
               if (v == null) return null;
@@ -854,6 +867,7 @@ function renderHousingChart() {
         }
       },
       scales: {
+        ...(housePriceDs ? { yPrice: { ...lvmhPriceAxis(housePriceDs), ticks: { color: '#7aa6d1', font: { size: 10 }, maxTicksLimit: 6, callback: x => '€' + x.toFixed(0) }, title: { display: true, text: 'LVMH share price (€) — blue area', color: '#7aa6d1', font: { size: 11, weight: '600' } } } } : {}),
         x: {
           grid: { display: false },
           ticks: { color: '#475467', font: { size: 11 }, maxRotation: 0, minRotation: 0, autoSkip: false }
@@ -1025,6 +1039,7 @@ function initHousingChart() {
       renderHousingChart();
     });
   }
+  if (typeof wirePriceToggle === 'function') wirePriceToggle('housePriceToggle', renderHousingChart);
   if (citySelector && !citySelector._wiredH) {
     citySelector.addEventListener('change', renderHousingChart);
     citySelector._wiredH = true;
@@ -1357,7 +1372,8 @@ async function loadLvmhPrice(){try{const r=await fetch(RESALE_V2_BASE+'lvmh_pric
 function lvmhPriceBefore(iso){let best=null;for(const p of LVMH_PRICES){if(p.date<iso)best=p;else break;}if(!best)return null;return (new Date(iso+'T12:00:00')-new Date(best.date+'T12:00:00'))/86400000<=7?best:null;}
 function lvmhPriceOn(toggleId){const el=document.getElementById(toggleId);return !!(el&&el.checked&&LVMH_PRICES.length);}
 function lvmhPriceDataset(dates){const pts=dates.map(lvmhPriceBefore);return{type:'line',label:'LVMH share price (€)',data:pts.map(p=>p?p.close:null),_priceDates:pts.map(p=>p?p.date:null),_noLabel:true,yAxisID:'yPrice',borderColor:'rgba(110,160,210,0.75)',borderWidth:1.5,backgroundColor:'rgba(160,200,240,0.25)',fill:'start',pointRadius:0,pointHoverRadius:4,pointHitRadius:8,pointBackgroundColor:'rgba(110,160,210,0.95)',tension:0.3,spanGaps:true,order:99};}
-function lvmhPriceAxis(ds){const v=ds.data.filter(x=>x!=null);if(!v.length)return{display:false};const lo=Math.min(...v),hi=Math.max(...v),r=Math.max(hi-lo,lo*0.03);return{position:'right',min:Math.floor((lo-r*0.9)/5)*5,max:Math.ceil((hi+r*0.3)/5)*5,grid:{drawOnChartArea:false},ticks:{color:'#7aa6d1',font:{size:9},maxTicksLimit:5,callback:x=>'€'+x.toFixed(0)},title:{display:true,text:'LVMH (€)',color:'#7aa6d1',font:{size:8}}};}
+function lvmhPriceAxis(ds){const v=ds.data.filter(x=>x!=null);if(!v.length)return{display:false};const lo=Math.min(...v),hi=Math.max(...v),r=Math.max(hi-lo,lo*0.03);return{position:'right',min:Math.max(0,Math.floor((lo-r*0.9)/5)*5),max:Math.ceil((hi+r*0.3)/5)*5,grid:{drawOnChartArea:false},ticks:{color:'#7aa6d1',font:{size:9},maxTicksLimit:5,callback:x=>'€'+x.toFixed(0)},title:{display:true,text:'LVMH (€)',color:'#7aa6d1',font:{size:8}}};}
+function lvmhMonthEnd(ym){let best=null;for(const p of LVMH_PRICES){const m=p.date.slice(0,7);if(m===ym)best=p;else if(m>ym)break;}return best;}
 function lvmhPriceTip(ctx){const d=ctx.dataset._priceDates[ctx.dataIndex];return ` LVMH (EPA: MC): €${ctx.parsed.y.toFixed(2)}${d?' · close '+new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):''}`;}
 function wirePriceToggle(id,rerender){const el=document.getElementById(id);if(!el||el._wired)return;el._wired=true;el.addEventListener('change',()=>{const n=document.getElementById(id+'Note');if(n)n.textContent=(el.checked&&!LVMH_PRICES.length)?' — price data not available yet':'';rerender();});}
 
